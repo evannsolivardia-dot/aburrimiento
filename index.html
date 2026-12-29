@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EduControl</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <aside>
+    <p class="logo">EduControl</p>
+    <nav>
+      <a href="#dashboard">Dashboard</a>
+      <a href="#registro">Registrar</a>
+      <a href="#estudiantes">Estudiantes</a>
+      <a href="#rendimiento">Rendimiento</a>
+    </nav>
+  </aside>
+  <main>
+    <header id="dashboard">
+      <h1>Panel académico</h1>
+      <p>Se aprueba con un promedio de 3.0 o más.</p>
+    </header>
+    <section class="tarjetas" aria-label="Estadísticas">
+      <article>Estudiantes <strong id="total">0</strong></article>
+      <article>Promedio general <strong id="general">—</strong></article>
+      <article>Aprobados <strong id="aprobados">0</strong></article>
+      <article>Reprobados <strong id="reprobados">0</strong></article>
+    </section>
+
+    <section id="registro" class="panel">
+      <h2 id="tituloForm">Registrar estudiante</h2>
+      <form id="formulario" novalidate>
+        <label>Código <input id="codigo" placeholder="EST-001" maxlength="12"></label>
+        <label>Nombre completo <input id="nombre" maxlength="60"></label>
+        <label>Grado <input id="grado" placeholder="11-A" maxlength="15"></label>
+        <fieldset>
+          <legend>Calificaciones (1.0 a 5.0)</legend>
+          <div id="notas"></div>
+          <button type="button" id="otraNota" class="secundario">Agregar nota</button>
+        </fieldset>
+        <p id="error" role="alert"></p>
+        <div>
+          <button id="guardar">Guardar estudiante</button>
+          <button type="button" id="cancelar" class="secundario">Cancelar</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="estudiantes" class="panel">
+      <h2>Estudiantes</h2>
+      <input type="search" id="buscar" placeholder="Buscar por nombre o código" aria-label="Buscar estudiante">
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Código</th><th>Nombre</th><th>Grado</th><th>Notas</th><th>Promedio</th><th>Estado</th><th>Acciones</th></tr></thead>
+          <tbody id="lista"></tbody>
+        </table>
+      </div>
+      <p id="vacio"></p>
+    </section>
+
+    <section id="rendimiento" class="panel">
+      <h2>Rendimiento académico</h2>
+      <div id="grafica"></div>
+    </section>
+  </main>
+</body>
+</html>
